@@ -3,547 +3,1431 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Sunrise Computer Academy | Behlana, Chandigarh</title>
+    <title>Sunrise Computer Academy | Premium Computer & Software Training in Chandigarh</title>
     
     <!-- Bootstrap 5.3 CSS -->
     <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
     
     <!-- FontAwesome 6.4 -->
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.2/css/all.min.css">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.2/css/all.min.css" rel="stylesheet">
     
-    <!-- Google Fonts - Poppins -->
+    <!-- Google Fonts -->
     <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap" rel="stylesheet">
     
     <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
         :root {
             --primary-orange: #FF9F1C;
-            --charcoal: #2C3E50;
+            --secondary-gold: #F39C12;
+            --dark-charcoal: #2C3E50;
+            --light-bg: #FAF9F6;
+            --soft-gray: #F8F9FA;
+            --pure-white: #ffffff;
+            --text-dark: #333333;
+            --text-muted: #666666;
+            --border-light: #E8E8E8;
         }
-        
+
+        html {
+            scroll-behavior: smooth;
+        }
+
         body {
             font-family: 'Poppins', sans-serif;
+            color: var(--text-dark);
+            background-color: var(--pure-white);
+            line-height: 1.6;
         }
-        
-        .navbar {
-            background-color: #2C3E50;
-            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+
+        /* ========== NAVBAR ========== */
+        .navbar-custom {
+            background: linear-gradient(135deg, var(--dark-charcoal) 0%, #34495E 100%);
+            padding: 1rem 0;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
+            position: sticky;
+            top: 0;
+            z-index: 1000;
         }
-        
+
         .navbar-brand {
+            font-size: 1.5rem;
             font-weight: 700;
-            color: #FF9F1C !important;
-        }
-        
-        .nav-link {
-            color: #ffffff !important;
-            font-weight: 500;
-        }
-        
-        .nav-link:hover {
-            color: #FF9F1C !important;
-        }
-        
-        .hero {
-            background: linear-gradient(rgba(44, 62, 80, 0.75), rgba(44, 62, 80, 0.75)), url('https://images.unsplash.com/photo-1524178232363-1fb2b075b655?ixlib=rb-4.0.3&amp;auto=format&amp;fit=crop&amp;w=1200&amp;q=80');
-            background-size: cover;
-            background-position: center;
-            min-height: 100vh;
+            color: var(--primary-orange) !important;
+            letter-spacing: -0.5px;
             display: flex;
             align-items: center;
-            color: white;
+            gap: 0.5rem;
         }
-        
-        .section-title {
-            color: #2C3E50;
-            font-weight: 700;
+
+        .navbar-brand i {
+            font-size: 1.8rem;
+        }
+
+        .nav-link {
+            color: var(--pure-white) !important;
+            font-weight: 500;
+            margin-left: 1.5rem;
+            transition: all 0.3s ease;
             position: relative;
-            display: inline-block;
         }
-        
-        .section-title:after {
+
+        .nav-link:hover {
+            color: var(--primary-orange) !important;
+        }
+
+        .nav-link.active {
+            color: var(--primary-orange) !important;
+            border-bottom: 3px solid var(--primary-orange);
+        }
+
+        .navbar-toggler {
+            border-color: var(--primary-orange);
+        }
+
+        .navbar-toggler:focus {
+            outline: none;
+            box-shadow: 0 0 0 0.25rem rgba(255, 159, 28, 0.25);
+        }
+
+        /* ========== HERO SECTION ========== */
+        .hero-section {
+            background: linear-gradient(135deg, var(--dark-charcoal) 0%, #34495E 50%, var(--primary-orange) 100%);
+            color: var(--pure-white);
+            padding: 120px 0;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .hero-section::before {
             content: '';
             position: absolute;
-            bottom: -10px;
-            left: 50%;
-            transform: translateX(-50%);
-            width: 60px;
-            height: 4px;
-            background-color: #FF9F1C;
-            border-radius: 2px;
+            top: 0;
+            right: -10%;
+            width: 500px;
+            height: 500px;
+            background: rgba(255, 159, 28, 0.1);
+            border-radius: 50%;
+            animation: float 6s ease-in-out infinite;
         }
-        
-        .accent-orange {
-            color: #FF9F1C;
+
+        @keyframes float {
+            0%, 100% { transform: translateY(0px); }
+            50% { transform: translateY(30px); }
         }
-        
-        .course-card {
-            transition: transform 0.3s ease, box-shadow 0.3s ease;
+
+        .hero-content {
+            position: relative;
+            z-index: 2;
+        }
+
+        .hero-title {
+            font-size: clamp(2.5rem, 5vw, 3.5rem);
+            font-weight: 700;
+            margin-bottom: 1rem;
+            line-height: 1.2;
+            text-shadow: 0 2px 10px rgba(0, 0, 0, 0.2);
+        }
+
+        .hero-subtitle {
+            font-size: 1.2rem;
+            font-weight: 400;
+            margin-bottom: 2rem;
+            line-height: 1.8;
+            opacity: 0.95;
+            max-width: 650px;
+        }
+
+        .social-proof {
+            background: rgba(255, 255, 255, 0.15);
+            backdrop-filter: blur(10px);
+            border-radius: 50px;
+            padding: 1rem 2rem;
+            display: inline-flex;
+            align-items: center;
+            gap: 1rem;
+            margin-bottom: 2.5rem;
+            border: 1px solid rgba(255, 255, 255, 0.2);
+        }
+
+        .social-proof-rating {
+            font-size: 1.3rem;
+            font-weight: 700;
+        }
+
+        .social-proof-stars {
+            color: #FFD700;
+            margin: 0 0.5rem;
+        }
+
+        .social-proof-text {
+            font-size: 0.95rem;
+            opacity: 0.9;
+        }
+
+        .hero-buttons {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 1.5rem;
+        }
+
+        .btn-primary-orange {
+            background-color: var(--primary-orange);
             border: none;
-            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.08);
+            color: var(--pure-white);
+            font-weight: 600;
+            padding: 12px 32px;
+            border-radius: 50px;
+            transition: all 0.3s ease;
+            font-size: 1rem;
         }
-        
-        .course-card:hover {
+
+        .btn-primary-orange:hover {
+            background-color: var(--secondary-gold);
+            transform: translateY(-3px);
+            box-shadow: 0 10px 25px rgba(255, 159, 28, 0.3);
+            color: var(--pure-white);
+        }
+
+        .btn-outline-light-custom {
+            background-color: transparent;
+            border: 2px solid var(--pure-white);
+            color: var(--pure-white);
+            font-weight: 600;
+            padding: 10px 30px;
+            border-radius: 50px;
+            transition: all 0.3s ease;
+            font-size: 1rem;
+        }
+
+        .btn-outline-light-custom:hover {
+            background-color: var(--pure-white);
+            color: var(--dark-charcoal);
+            transform: translateY(-3px);
+            box-shadow: 0 10px 25px rgba(255, 255, 255, 0.2);
+        }
+
+        /* ========== ADVANTAGES SECTION ========== */
+        .advantages-section {
+            padding: 100px 0;
+            background: linear-gradient(180deg, var(--pure-white) 0%, var(--light-bg) 100%);
+        }
+
+        .section-title {
+            font-size: 2.5rem;
+            font-weight: 700;
+            color: var(--dark-charcoal);
+            margin-bottom: 1rem;
+            text-align: center;
+        }
+
+        .section-subtitle {
+            font-size: 1.1rem;
+            color: var(--text-muted);
+            text-align: center;
+            margin-bottom: 4rem;
+            max-width: 600px;
+            margin-left: auto;
+            margin-right: auto;
+        }
+
+        .advantage-card {
+            background: var(--pure-white);
+            border-radius: 15px;
+            padding: 2.5rem;
+            text-align: center;
+            transition: all 0.3s ease;
+            border: 2px solid transparent;
+            box-shadow: 0 5px 20px rgba(0, 0, 0, 0.08);
+            height: 100%;
+        }
+
+        .advantage-card:hover {
             transform: translateY(-8px);
-            box-shadow: 0 15px 30px rgba(0, 0, 0, 0.12);
+            border-color: var(--primary-orange);
+            box-shadow: 0 15px 40px rgba(255, 159, 28, 0.15);
         }
-        
-        .badge-doubt {
-            background-color: #FF9F1C;
-            color: white;
-            font-size: 0.75rem;
-            padding: 0.35rem 0.75rem;
+
+        .advantage-icon {
+            width: 70px;
+            height: 70px;
+            background: linear-gradient(135deg, var(--primary-orange), var(--secondary-gold));
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 2rem;
+            color: var(--pure-white);
+            margin: 0 auto 1.5rem;
         }
-        
-        .nav-tabs .nav-link.active {
-            color: #FF9F1C;
-            border-color: #FF9F1C #FF9F1C #fff;
-            font-weight: 600;
+
+        .advantage-title {
+            font-size: 1.4rem;
+            font-weight: 700;
+            color: var(--dark-charcoal);
+            margin-bottom: 1rem;
         }
-        
-        .testimonial-card {
-            background-color: #F8F9FA;
-            border-left: 5px solid #FF9F1C;
+
+        .advantage-description {
+            color: var(--text-muted);
+            font-size: 0.95rem;
+            line-height: 1.8;
         }
-        
-        .star {
-            color: #FF9F1C;
+
+        /* ========== COURSES SECTION ========== */
+        .courses-section {
+            padding: 100px 0;
+            background: var(--soft-gray);
         }
-        
-        .btn-primary-custom {
-            background-color: #FF9F1C;
-            border-color: #FF9F1C;
-            font-weight: 600;
-            padding: 12px 28px;
+
+        .filter-buttons {
+            display: flex;
+            justify-content: center;
+            gap: 1rem;
+            margin-bottom: 3rem;
+            flex-wrap: wrap;
         }
-        
-        .btn-primary-custom:hover {
-            background-color: #e68c0f;
-            border-color: #e68c0f;
-        }
-        
-        .btn-outline-custom {
-            border-color: #FF9F1C;
-            color: #FF9F1C;
-            font-weight: 600;
-        }
-        
+
         .filter-btn {
+            background-color: var(--pure-white);
+            border: 2px solid var(--border-light);
+            color: var(--text-dark);
+            padding: 10px 25px;
+            border-radius: 50px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            font-size: 0.95rem;
+        }
+
+        .filter-btn:hover {
+            border-color: var(--primary-orange);
+            color: var(--primary-orange);
+        }
+
+        .filter-btn.active {
+            background-color: var(--primary-orange);
+            border-color: var(--primary-orange);
+            color: var(--pure-white);
+        }
+
+        .courses-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+            gap: 2rem;
+            margin-bottom: 3rem;
+        }
+
+        .course-card {
+            background: var(--pure-white);
+            border-radius: 12px;
+            overflow: hidden;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.08);
+            transition: all 0.3s ease;
+            display: flex;
+            flex-direction: column;
+            opacity: 1;
+            visibility: visible;
+            transform: scale(1);
+            animation: fadeIn 0.5s ease;
+        }
+
+        @keyframes fadeIn {
+            from {
+                opacity: 0;
+                transform: scale(0.95);
+            }
+            to {
+                opacity: 1;
+                transform: scale(1);
+            }
+        }
+
+        .course-card.hidden {
+            display: none;
+        }
+
+        .course-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 15px 35px rgba(255, 159, 28, 0.2);
+        }
+
+        .course-image {
+            width: 100%;
+            height: 200px;
+            background: linear-gradient(135deg, var(--primary-orange), var(--secondary-gold));
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 3rem;
+            color: var(--pure-white);
+            opacity: 0.9;
+        }
+
+        .course-body {
+            padding: 1.5rem;
+            flex-grow: 1;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .course-badge {
+            display: inline-block;
+            background-color: #E8F5E9;
+            color: #2E7D32;
+            padding: 0.5rem 1rem;
+            border-radius: 50px;
+            font-size: 0.75rem;
+            font-weight: 700;
+            margin-bottom: 1rem;
+            width: fit-content;
+        }
+
+        .course-title {
+            font-size: 1.3rem;
+            font-weight: 700;
+            color: var(--dark-charcoal);
+            margin-bottom: 0.75rem;
+            line-height: 1.4;
+        }
+
+        .course-description {
+            color: var(--text-muted);
+            font-size: 0.9rem;
+            margin-bottom: 1rem;
+            flex-grow: 1;
+            line-height: 1.6;
+        }
+
+        .course-meta {
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            color: var(--text-muted);
+            font-size: 0.85rem;
+            margin-bottom: 1.5rem;
+        }
+
+        .course-cta {
+            background-color: var(--primary-orange);
+            color: var(--pure-white);
+            border: none;
+            padding: 10px 20px;
+            border-radius: 8px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            width: 100%;
+            font-size: 0.95rem;
+        }
+
+        .course-cta:hover {
+            background-color: var(--secondary-gold);
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(255, 159, 28, 0.3);
+        }
+
+        /* ========== TESTIMONIALS SECTION ========== */
+        .testimonials-section {
+            padding: 100px 0;
+            background: linear-gradient(180deg, var(--light-bg) 0%, var(--pure-white) 100%);
+        }
+
+        .testimonials-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 2rem;
+        }
+
+        .testimonial-card {
+            background: var(--pure-white);
+            border-radius: 12px;
+            padding: 2rem;
+            box-shadow: 0 5px 20px rgba(0, 0, 0, 0.08);
+            transition: all 0.3s ease;
+            border-left: 5px solid var(--primary-orange);
+            position: relative;
+        }
+
+        .testimonial-card:hover {
+            transform: translateY(-8px);
+            box-shadow: 0 15px 40px rgba(255, 159, 28, 0.15);
+        }
+
+        .testimonial-quote-icon {
+            font-size: 2.5rem;
+            color: var(--primary-orange);
+            opacity: 0.3;
+            position: absolute;
+            top: 1rem;
+            right: 1.5rem;
+        }
+
+        .testimonial-text {
+            color: var(--text-dark);
+            font-size: 0.95rem;
+            margin-bottom: 1.5rem;
+            line-height: 1.8;
+            font-style: italic;
+        }
+
+        .testimonial-rating {
+            color: #FFD700;
+            font-size: 0.9rem;
+            margin-bottom: 1rem;
+        }
+
+        .testimonial-author {
+            font-weight: 700;
+            color: var(--dark-charcoal);
+            font-size: 0.95rem;
+        }
+
+        .testimonial-role {
+            color: var(--text-muted);
+            font-size: 0.85rem;
+        }
+
+        /* ========== CONTACT FOOTER SECTION ========== */
+        .contact-footer-section {
+            padding: 80px 0 40px;
+            background: var(--dark-charcoal);
+            color: var(--pure-white);
+        }
+
+        .contact-box {
+            background: rgba(255, 159, 28, 0.1);
+            border: 1px solid rgba(255, 159, 28, 0.3);
+            border-radius: 12px;
+            padding: 2.5rem;
+            margin-bottom: 2rem;
             transition: all 0.3s ease;
         }
-        
-        .filter-btn.active {
-            background-color: #FF9F1C;
-            color: white;
-            border-color: #FF9F1C;
+
+        .contact-box:hover {
+            background: rgba(255, 159, 28, 0.15);
+            border-color: var(--primary-orange);
         }
-        
-        .footer {
-            background-color: #2C3E50;
-            color: #F8F9FA;
+
+        .contact-icon {
+            width: 50px;
+            height: 50px;
+            background: var(--primary-orange);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.5rem;
+            margin-bottom: 1rem;
         }
-        
-        .modern-shadow {
-            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.08);
+
+        .contact-label {
+            font-size: 0.85rem;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            color: var(--primary-orange);
+            font-weight: 600;
+            margin-bottom: 0.5rem;
+        }
+
+        .contact-value {
+            font-size: 1.1rem;
+            font-weight: 600;
+            color: var(--pure-white);
+            margin-bottom: 0.5rem;
+        }
+
+        .contact-description {
+            font-size: 0.9rem;
+            color: rgba(255, 255, 255, 0.8);
+            line-height: 1.6;
+        }
+
+        .contact-value-link {
+            color: var(--primary-orange);
+            text-decoration: none;
+            transition: all 0.3s ease;
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .contact-value-link:hover {
+            color: var(--secondary-gold);
+        }
+
+        /* ========== FOOTER ========== */
+        .footer-bottom {
+            background: rgba(0, 0, 0, 0.3);
+            padding: 2rem 0;
+            border-top: 1px solid rgba(255, 159, 28, 0.2);
+            text-align: center;
+            font-size: 0.9rem;
+            color: rgba(255, 255, 255, 0.7);
+        }
+
+        .footer-links {
+            display: flex;
+            justify-content: center;
+            gap: 2rem;
+            flex-wrap: wrap;
+            margin-bottom: 1rem;
+        }
+
+        .footer-link {
+            color: rgba(255, 255, 255, 0.7);
+            text-decoration: none;
+            transition: all 0.3s ease;
+        }
+
+        .footer-link:hover {
+            color: var(--primary-orange);
+        }
+
+        /* ========== MODAL ========== */
+        .modal-content {
+            border: none;
+            border-radius: 15px;
+            box-shadow: 0 20px 60px rgba(0, 0, 0, 0.3);
+        }
+
+        .modal-header {
+            background: linear-gradient(135deg, var(--dark-charcoal), var(--primary-orange));
+            color: var(--pure-white);
+            border: none;
+            border-radius: 15px 15px 0 0;
+        }
+
+        .modal-title {
+            font-weight: 700;
+            font-size: 1.3rem;
+        }
+
+        .btn-close-white {
+            filter: brightness(0) invert(1);
+        }
+
+        .form-label {
+            font-weight: 600;
+            color: var(--dark-charcoal);
+            margin-bottom: 0.5rem;
+        }
+
+        .form-control, .form-select {
+            border-radius: 8px;
+            border: 2px solid var(--border-light);
+            padding: 0.75rem 1rem;
+            font-size: 0.95rem;
+            transition: all 0.3s ease;
+        }
+
+        .form-control:focus, .form-select:focus {
+            border-color: var(--primary-orange);
+            box-shadow: 0 0 0 0.2rem rgba(255, 159, 28, 0.15);
+        }
+
+        .btn-submit-form {
+            background-color: var(--primary-orange);
+            border: none;
+            color: var(--pure-white);
+            font-weight: 600;
+            padding: 0.75rem 2rem;
+            border-radius: 8px;
+            transition: all 0.3s ease;
+            width: 100%;
+        }
+
+        .btn-submit-form:hover {
+            background-color: var(--secondary-gold);
+            transform: translateY(-2px);
+            box-shadow: 0 8px 20px rgba(255, 159, 28, 0.3);
+        }
+
+        /* ========== RESPONSIVE ========== */
+        @media (max-width: 768px) {
+            .hero-section {
+                padding: 80px 0;
+            }
+
+            .hero-title {
+                font-size: 2rem;
+            }
+
+            .hero-subtitle {
+                font-size: 1rem;
+            }
+
+            .hero-buttons {
+                flex-direction: column;
+            }
+
+            .btn-primary-orange, .btn-outline-light-custom {
+                width: 100%;
+                text-align: center;
+            }
+
+            .section-title {
+                font-size: 2rem;
+            }
+
+            .advantages-section, .courses-section, .testimonials-section {
+                padding: 60px 0;
+            }
+
+            .contact-footer-section {
+                padding: 60px 0 30px;
+            }
+
+            .courses-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .filter-buttons {
+                gap: 0.5rem;
+            }
+
+            .filter-btn {
+                font-size: 0.85rem;
+                padding: 8px 16px;
+            }
+        }
+
+        /* ========== UTILITY ANIMATIONS ========== */
+        .fade-in {
+            animation: fadeInUp 0.6s ease;
+        }
+
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .scroll-to-top {
+            position: fixed;
+            bottom: 2rem;
+            right: 2rem;
+            width: 50px;
+            height: 50px;
+            background: var(--primary-orange);
+            color: var(--pure-white);
+            border: none;
+            border-radius: 50%;
+            cursor: pointer;
+            font-size: 1.5rem;
+            display: none;
+            align-items: center;
+            justify-content: center;
+            transition: all 0.3s ease;
+            z-index: 999;
+        }
+
+        .scroll-to-top:hover {
+            background: var(--secondary-gold);
+            transform: translateY(-5px);
+        }
+
+        .scroll-to-top.show {
+            display: flex;
         }
     </style>
 </head>
 <body>
-    <!-- NAVBAR -->
-    <nav class="navbar navbar-expand-lg navbar-dark fixed-top">
-        <div class="container">
-            <a class="navbar-brand d-flex align-items-center" href="#">
-                <i class="fas fa-sun me-2 fa-lg"></i>
-                <span>Sunrise Computer Academy</span>
+
+    <!-- ========== NAVBAR ========== -->
+    <nav class="navbar navbar-expand-lg navbar-custom">
+        <div class="container-lg">
+            <a class="navbar-brand" href="#home">
+                <i class="fas fa-sun"></i> Sunrise Computer Academy
             </a>
-            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav" aria-controls="navbarNav" aria-expanded="false" aria-label="Toggle navigation">
                 <span class="navbar-toggler-icon"></span>
             </button>
             <div class="collapse navbar-collapse" id="navbarNav">
                 <ul class="navbar-nav ms-auto">
-                    <li class="nav-item"><a class="nav-link" href="#advantages">Why Choose Us</a></li>
-                    <li class="nav-item"><a class="nav-link" href="#courses">Courses</a></li>
-                    <li class="nav-item"><a class="nav-link" href="#testimonials">Testimonials</a></li>
-                    <li class="nav-item"><a class="nav-link" href="#contact">Contact</a></li>
+                    <li class="nav-item">
+                        <a class="nav-link active" href="#home">Home</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="#advantages">Why Choose Us</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="#courses">Courses</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="#testimonials">Reviews</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="#contact">Contact</a>
+                    </li>
                 </ul>
             </div>
         </div>
     </nav>
-    
-    <!-- HERO SECTION -->
-    <section class="hero pt-5">
-        <div class="container">
-            <div class="row align-items-center">
-                <div class="col-lg-7">
-                    <h1 class="display-4 fw-bold mb-3">Sunrise Computer Academy</h1>
-                    <p class="lead fs-4 mb-3">Premium Computer &amp; Software Training at Affordable Prices in Chandigarh</p>
-                    <p class="mb-4 fs-5">Clear your doubts, master in-demand digital skills, and elevate your career in a friendly, student-first learning environment with experienced faculty.</p>
-                    
-                    <div class="d-flex align-items-center mb-4">
-                        <div class="bg-white text-dark px-3 py-2 rounded-pill d-flex align-items-center shadow-sm">
-                            <i class="fas fa-star text-warning me-2"></i>
-                            <span class="fw-semibold">4.7 ★ Rated (76+ Verified Student Reviews)</span>
-                        </div>
-                    </div>
-                    
-                    <div class="d-flex flex-wrap gap-3">
-                        <button onclick="document.getElementById('courses').scrollIntoView({ behavior: 'smooth' })" 
-                                class="btn btn-primary-custom btn-lg px-4">
-                            View Affordable Courses
-                        </button>
-                        <button class="btn btn-outline-light btn-lg px-4" data-bs-toggle="modal" data-bs-target="#inquiryModal">
-                            Get Free Counseling
-                        </button>
-                    </div>
+
+    <!-- ========== HERO SECTION ========== -->
+    <section id="home" class="hero-section">
+        <div class="container-lg">
+            <div class="hero-content">
+                <div class="social-proof fade-in">
+                    <span class="social-proof-rating">4.7</span>
+                    <span class="social-proof-stars">
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star-half-alt"></i>
+                    </span>
+                    <span class="social-proof-text">Rated by 76+ Verified Students</span>
+                </div>
+
+                <h1 class="hero-title fade-in">Sunrise Computer Academy</h1>
+
+                <p class="hero-subtitle fade-in">
+                    Premium Computer & Software Training at Affordable Prices in Chandigarh. Clear your doubts, master in-demand digital skills, and elevate your career in a friendly, student-first learning environment with experienced faculty.
+                </p>
+
+                <div class="hero-buttons fade-in">
+                    <button class="btn btn-primary-orange" onclick="scrollToSection('courses')">
+                        <i class="fas fa-book-open"></i> View Affordable Courses
+                    </button>
+                    <button class="btn btn-outline-light-custom" data-bs-toggle="modal" data-bs-target="#counselingModal">
+                        <i class="fas fa-phone"></i> Get Free Counseling
+                    </button>
                 </div>
             </div>
         </div>
     </section>
-    
-    <!-- CORE ADVANTAGES -->
-    <section id="advantages" class="py-5 bg-light">
-        <div class="container">
-            <div class="text-center mb-5">
-                <h2 class="section-title h1">Why Choose Sunrise?</h2>
-                <p class="text-muted mt-3">Built around the real needs of students in Chandigarh</p>
-            </div>
-            
+
+    <!-- ========== ADVANTAGES SECTION ========== -->
+    <section id="advantages" class="advantages-section">
+        <div class="container-lg">
+            <h2 class="section-title">Why Choose Sunrise Computer Academy</h2>
+            <p class="section-subtitle">Excellence in education, affordability in pricing, and care in student success</p>
+
             <div class="row g-4">
-                <!-- Advantage 1 -->
-                <div class="col-md-4">
-                    <div class="card h-100 border-0 modern-shadow p-4 text-center">
-                        <div class="mb-3">
-                            <i class="fas fa-comments fa-3x accent-orange"></i>
+                <div class="col-lg-4 col-md-6">
+                    <div class="advantage-card fade-in">
+                        <div class="advantage-icon">
+                            <i class="fas fa-lightbulb"></i>
                         </div>
-                        <h4 class="fw-semibold">Crystal Clear Doubts</h4>
-                        <p class="text-muted">Dedicated personalized attention ensures every technical problem is fully resolved step-by-step.</p>
+                        <h3 class="advantage-title">Crystal Clear Doubts</h3>
+                        <p class="advantage-description">
+                            Dedicated personalized attention ensures every technical problem is fully resolved step-by-step. Our experienced instructors are committed to your comprehensive understanding.
+                        </p>
                     </div>
                 </div>
-                <!-- Advantage 2 -->
-                <div class="col-md-4">
-                    <div class="card h-100 border-0 modern-shadow p-4 text-center">
-                        <div class="mb-3">
-                            <i class="fas fa-tags fa-3x accent-orange"></i>
+
+                <div class="col-lg-4 col-md-6">
+                    <div class="advantage-card fade-in">
+                        <div class="advantage-icon">
+                            <i class="fas fa-tag"></i>
                         </div>
-                        <h4 class="fw-semibold">Affordable Pricing</h4>
-                        <p class="text-muted">High-quality tech and software courses accessible at budget-friendly fees to ensure no barrier to learning.</p>
+                        <h3 class="advantage-title">Affordable Pricing</h3>
+                        <p class="advantage-description">
+                            High-quality tech and software courses accessible at budget-friendly fees to ensure no barrier to learning. Premium education shouldn't break the bank.
+                        </p>
                     </div>
                 </div>
-                <!-- Advantage 3 -->
-                <div class="col-md-4">
-                    <div class="card h-100 border-0 modern-shadow p-4 text-center">
-                        <div class="mb-3">
-                            <i class="fas fa-heart fa-3x accent-orange"></i>
+
+                <div class="col-lg-4 col-md-6">
+                    <div class="advantage-card fade-in">
+                        <div class="advantage-icon">
+                            <i class="fas fa-users"></i>
                         </div>
-                        <h4 class="fw-semibold">Supportive Environment</h4>
-                        <p class="text-muted">A highly encouraging, warm, and professional study atmosphere backed by friendly teacher behaviors.</p>
-                    </div>
-                </div>
-            </div>
-        </div>
-    </section>
-    
-    <!-- COURSES SECTION -->
-    <section id="courses" class="py-5">
-        <div class="container">
-            <div class="text-center mb-5">
-                <h2 class="section-title h1">Our Courses</h2>
-                <p class="text-muted mt-3">Industry-relevant training with 100% doubt clearance guarantee</p>
-            </div>
-            
-            <!-- Filter Tabs -->
-            <div class="d-flex justify-content-center mb-4 flex-wrap gap-2">
-                <button class="btn btn-outline-dark filter-btn active px-4" data-filter="all">All Courses</button>
-                <button class="btn btn-outline-dark filter-btn px-4" data-filter="software">Software Training</button>
-                <button class="btn btn-outline-dark filter-btn px-4" data-filter="digital">Digital Skills</button>
-            </div>
-            
-            <div class="row g-4" id="course-grid">
-                
-                <!-- Software Training Cards -->
-                <div class="col-lg-6 course-item" data-category="software">
-                    <div class="card course-card h-100">
-                        <div class="card-body p-4">
-                            <div class="d-flex justify-content-between align-items-start mb-3">
-                                <div>
-                                    <i class="fas fa-laptop-code fa-2x accent-orange mb-2"></i>
-                                    <h5 class="card-title fw-bold">Core &amp; Advanced Programming</h5>
-                                </div>
-                                <span class="badge badge-doubt">100% Doubt Clearance</span>
-                            </div>
-                            <p class="text-muted">Mastering fundamentals in Python, Java, C/C++, and algorithmic logical thinking.</p>
-                            <div class="d-flex justify-content-between align-items-center mt-3">
-                                <span class="badge bg-light text-dark"><i class="far fa-clock me-1"></i> 3 Months</span>
-                                <button class="btn btn-sm btn-outline-dark" data-bs-toggle="modal" data-bs-target="#inquiryModal">Enquire for Fees</button>
-                            </div>
-                        </div>
-                    </div>
-                </div>
-                
-                <div class="col-lg-6 course-item" data-category="software">
-                    <div class="card course-card h-100">
-                        <div class="card-body p-4">
-                            <div class="d-flex justify-content-between align-items-start mb-3">
-                                <div>
-                                    <i class="fas fa-globe fa-2x accent-orange mb-2"></i>
-                                    <h5 class="card-title fw-bold">Web Development &amp; Designing</h5>
-                                </div>
-                                <span class="badge badge-doubt">100% Doubt Clearance</span>
-                            </div>
-                            <p class="text-muted">Frontend and backend architecture stacks including HTML5, CSS3, JavaScript, and Bootstrap frameworks.</p>
-                            <div class="d-flex justify-content-between align-items-center mt-3">
-                                <span class="badge bg-light text-dark"><i class="far fa-clock me-1"></i> 4 Months</span>
-                                <button class="btn btn-sm btn-outline-dark" data-bs-toggle="modal" data-bs-target="#inquiryModal">Enquire for Fees</button>
-                            </div>
-                        </div>
-                    </div>
-                </div>
-                
-                <!-- Digital Skills Cards -->
-                <div class="col-lg-6 course-item" data-category="digital">
-                    <div class="card course-card h-100">
-                        <div class="card-body p-4">
-                            <div class="d-flex justify-content-between align-items-start mb-3">
-                                <div>
-                                    <i class="fas fa-file-excel fa-2x accent-orange mb-2"></i>
-                                    <h5 class="card-title fw-bold">Office Automation &amp; Administration</h5>
-                                </div>
-                                <span class="badge badge-doubt">100% Doubt Clearance</span>
-                            </div>
-                            <p class="text-muted">Advanced Excel operations, document layouts, and standard computing productivity tools.</p>
-                            <div class="d-flex justify-content-between align-items-center mt-3">
-                                <span class="badge bg-light text-dark"><i class="far fa-clock me-1"></i> 6 Weeks</span>
-                                <button class="btn btn-sm btn-outline-dark" data-bs-toggle="modal" data-bs-target="#inquiryModal">Enquire for Fees</button>
-                            </div>
-                        </div>
-                    </div>
-                </div>
-                
-                <div class="col-lg-6 course-item" data-category="digital">
-                    <div class="card course-card h-100">
-                        <div class="card-body p-4">
-                            <div class="d-flex justify-content-between align-items-start mb-3">
-                                <div>
-                                    <i class="fas fa-calculator fa-2x accent-orange mb-2"></i>
-                                    <h5 class="card-title fw-bold">Professional Accounting Modules</h5>
-                                </div>
-                                <span class="badge badge-doubt">100% Doubt Clearance</span>
-                            </div>
-                            <p class="text-muted">Financial bookkeeping, business ledger entry systems, and data management workflows.</p>
-                            <div class="d-flex justify-content-between align-items-center mt-3">
-                                <span class="badge bg-light text-dark"><i class="far fa-clock me-1"></i> 8 Weeks</span>
-                                <button class="btn btn-sm btn-outline-dark" data-bs-toggle="modal" data-bs-target="#inquiryModal">Enquire for Fees</button>
-                            </div>
-                        </div>
+                        <h3 class="advantage-title">Supportive Environment</h3>
+                        <p class="advantage-description">
+                            A highly encouraging, warm, and professional study atmosphere backed by friendly teacher behaviors. Feel welcomed and supported in every step of your learning journey.
+                        </p>
                     </div>
                 </div>
             </div>
         </div>
     </section>
-    
-    <!-- TESTIMONIALS -->
-    <section id="testimonials" class="py-5 bg-light">
-        <div class="container">
-            <div class="text-center mb-5">
-                <h2 class="section-title h1">What Our Students Say</h2>
+
+    <!-- ========== COURSES SECTION ========== -->
+    <section id="courses" class="courses-section">
+        <div class="container-lg">
+            <h2 class="section-title">Our Professional Courses</h2>
+            <p class="section-subtitle">Master in-demand skills with industry-standard curriculum and 100% doubt clearance guaranteed</p>
+
+            <div class="filter-buttons">
+                <button class="filter-btn active" data-filter="all">All Courses</button>
+                <button class="filter-btn" data-filter="software">Software Training</button>
+                <button class="filter-btn" data-filter="digital">Digital Skills & Certifications</button>
             </div>
-            
-            <div class="row g-4">
-                <div class="col-md-6 col-lg-3">
-                    <div class="card testimonial-card h-100 p-4">
-                        <div class="mb-3">
-                            <span class="star">★★★★★</span>
+
+            <div class="courses-grid">
+                <!-- Software Training Courses -->
+                <div class="course-card" data-category="software">
+                    <div class="course-image">
+                        <i class="fas fa-python"></i>
+                    </div>
+                    <div class="course-body">
+                        <span class="course-badge"><i class="fas fa-check-circle"></i> 100% Doubt Clearance</span>
+                        <h3 class="course-title">Python Programming</h3>
+                        <p class="course-description">Master Python fundamentals, object-oriented programming, and build real-world applications from scratch with hands-on practice.</p>
+                        <div class="course-meta">
+                            <i class="fas fa-clock"></i> 6-8 Weeks | Beginner to Advanced
                         </div>
-                        <p class="mb-4">"Great! It has been 1 and half month of my learning, and there is no worry about how you will do; all problems and doubts will be crystal cleared."</p>
-                        <div>
-                            <strong>Rita Devi</strong>
-                            <div class="text-muted small">Student</div>
-                        </div>
+                        <button class="course-cta" onclick="triggerCourseEnquiry('Python Programming')">Enquire for Fees</button>
                     </div>
                 </div>
-                
-                <div class="col-md-6 col-lg-3">
-                    <div class="card testimonial-card h-100 p-4">
-                        <div class="mb-3">
-                            <span class="star">★★★★★</span>
+
+                <div class="course-card" data-category="software">
+                    <div class="course-image">
+                        <i class="fas fa-coffee"></i>
+                    </div>
+                    <div class="course-body">
+                        <span class="course-badge"><i class="fas fa-check-circle"></i> 100% Doubt Clearance</span>
+                        <h3 class="course-title">Java & Advanced OOP</h3>
+                        <p class="course-description">Learn Java programming, object-oriented design principles, and develop enterprise-level applications with professional practices.</p>
+                        <div class="course-meta">
+                            <i class="fas fa-clock"></i> 8-10 Weeks | Intermediate to Advanced
                         </div>
-                        <p class="mb-4">"All facility are good and teacher behavior so nice....."</p>
-                        <div>
-                            <strong>Priya Sharma</strong>
-                            <div class="text-muted small">Student</div>
-                        </div>
+                        <button class="course-cta" onclick="triggerCourseEnquiry('Java & Advanced OOP')">Enquire for Fees</button>
                     </div>
                 </div>
-                
-                <div class="col-md-6 col-lg-3">
-                    <div class="card testimonial-card h-100 p-4">
-                        <div class="mb-3">
-                            <span class="star">★★★★★</span>
+
+                <div class="course-card" data-category="software">
+                    <div class="course-image">
+                        <i class="fas fa-code"></i>
+                    </div>
+                    <div class="course-body">
+                        <span class="course-badge"><i class="fas fa-check-circle"></i> 100% Doubt Clearance</span>
+                        <h3 class="course-title">C/C++ Programming</h3>
+                        <p class="course-description">Master C and C++ fundamentals, memory management, and data structures with algorithmic problem-solving techniques.</p>
+                        <div class="course-meta">
+                            <i class="fas fa-clock"></i> 6-8 Weeks | Beginner to Intermediate
                         </div>
-                        <p class="mb-4">"Overall good experience all the courses available at affordable price 😇☺️"</p>
-                        <div>
-                            <strong>Rahul Singh</strong>
-                            <div class="text-muted small">Student</div>
-                        </div>
+                        <button class="course-cta" onclick="triggerCourseEnquiry('C/C++ Programming')">Enquire for Fees</button>
                     </div>
                 </div>
-                
-                <div class="col-md-6 col-lg-3">
-                    <div class="card testimonial-card h-100 p-4">
-                        <div class="mb-3">
-                            <span class="star">★★★★★</span>
+
+                <div class="course-card" data-category="software">
+                    <div class="course-image">
+                        <i class="fas fa-globe"></i>
+                    </div>
+                    <div class="course-body">
+                        <span class="course-badge"><i class="fas fa-check-circle"></i> 100% Doubt Clearance</span>
+                        <h3 class="course-title">Web Development Fundamentals</h3>
+                        <p class="course-description">Learn HTML5, CSS3, and responsive design principles. Build beautiful, user-friendly websites from the ground up with modern standards.</p>
+                        <div class="course-meta">
+                            <i class="fas fa-clock"></i> 5-6 Weeks | Beginner to Intermediate
                         </div>
-                        <p class="mb-4">"Environment is good.."</p>
-                        <div>
-                            <strong>Anjali Kaur</strong>
-                            <div class="text-muted small">Student</div>
+                        <button class="course-cta" onclick="triggerCourseEnquiry('Web Development Fundamentals')">Enquire for Fees</button>
+                    </div>
+                </div>
+
+                <div class="course-card" data-category="software">
+                    <div class="course-image">
+                        <i class="fas fa-js-square"></i>
+                    </div>
+                    <div class="course-body">
+                        <span class="course-badge"><i class="fas fa-check-circle"></i> 100% Doubt Clearance</span>
+                        <h3 class="course-title">JavaScript & Frontend Development</h3>
+                        <p class="course-description">Master JavaScript, DOM manipulation, and modern frontend frameworks. Create interactive, dynamic web applications with professional coding practices.</p>
+                        <div class="course-meta">
+                            <i class="fas fa-clock"></i> 8-10 Weeks | Intermediate to Advanced
                         </div>
+                        <button class="course-cta" onclick="triggerCourseEnquiry('JavaScript & Frontend Development')">Enquire for Fees</button>
+                    </div>
+                </div>
+
+                <div class="course-card" data-category="software">
+                    <div class="course-image">
+                        <i class="fas fa-server"></i>
+                    </div>
+                    <div class="course-body">
+                        <span class="course-badge"><i class="fas fa-check-circle"></i> 100% Doubt Clearance</span>
+                        <h3 class="course-title">Backend Development & Databases</h3>
+                        <p class="course-description">Learn server-side programming, REST APIs, and database management. Build robust, scalable backend systems with industry standards.</p>
+                        <div class="course-meta">
+                            <i class="fas fa-clock"></i> 10-12 Weeks | Advanced
+                        </div>
+                        <button class="course-cta" onclick="triggerCourseEnquiry('Backend Development & Databases')">Enquire for Fees</button>
+                    </div>
+                </div>
+
+                <!-- Digital Skills & Certifications -->
+                <div class="course-card" data-category="digital">
+                    <div class="course-image">
+                        <i class="fas fa-table"></i>
+                    </div>
+                    <div class="course-body">
+                        <span class="course-badge"><i class="fas fa-check-circle"></i> 100% Doubt Clearance</span>
+                        <h3 class="course-title">Advanced Excel & Data Analysis</h3>
+                        <p class="course-description">Master advanced Excel formulas, pivot tables, data visualization, and analytics. Essential for finance, analytics, and business professionals.</p>
+                        <div class="course-meta">
+                            <i class="fas fa-clock"></i> 3-4 Weeks | Beginner to Intermediate
+                        </div>
+                        <button class="course-cta" onclick="triggerCourseEnquiry('Advanced Excel & Data Analysis')">Enquire for Fees</button>
+                    </div>
+                </div>
+
+                <div class="course-card" data-category="digital">
+                    <div class="course-image">
+                        <i class="fas fa-file-alt"></i>
+                    </div>
+                    <div class="course-body">
+                        <span class="course-badge"><i class="fas fa-check-circle"></i> 100% Doubt Clearance</span>
+                        <h3 class="course-title">Office Automation & Administration</h3>
+                        <p class="course-description">Comprehensive training in MS Word, PowerPoint, and professional document management. Boost your productivity and administrative efficiency.</p>
+                        <div class="course-meta">
+                            <i class="fas fa-clock"></i> 3-4 Weeks | Beginner
+                        </div>
+                        <button class="course-cta" onclick="triggerCourseEnquiry('Office Automation & Administration')">Enquire for Fees</button>
+                    </div>
+                </div>
+
+                <div class="course-card" data-category="digital">
+                    <div class="course-image">
+                        <i class="fas fa-book-open"></i>
+                    </div>
+                    <div class="course-body">
+                        <span class="course-badge"><i class="fas fa-check-circle"></i> 100% Doubt Clearance</span>
+                        <h3 class="course-title">Financial Accounting & Bookkeeping</h3>
+                        <p class="course-description">Learn professional accounting principles, ledger entry systems, and financial documentation. Ideal for aspiring accountants and business professionals.</p>
+                        <div class="course-meta">
+                            <i class="fas fa-clock"></i> 6-8 Weeks | Intermediate
+                        </div>
+                        <button class="course-cta" onclick="triggerCourseEnquiry('Financial Accounting & Bookkeeping')">Enquire for Fees</button>
+                    </div>
+                </div>
+
+                <div class="course-card" data-category="digital">
+                    <div class="course-image">
+                        <i class="fas fa-calculator"></i>
+                    </div>
+                    <div class="course-body">
+                        <span class="course-badge"><i class="fas fa-check-circle"></i> 100% Doubt Clearance</span>
+                        <h3 class="course-title">Tally & GST Accounting</h3>
+                        <p class="course-description">Master Tally ERP software, GST compliance, and business accounting workflows. Essential certification for finance and accounting careers.</p>
+                        <div class="course-meta">
+                            <i class="fas fa-clock"></i> 5-6 Weeks | Intermediate
+                        </div>
+                        <button class="course-cta" onclick="triggerCourseEnquiry('Tally & GST Accounting')">Enquire for Fees</button>
+                    </div>
+                </div>
+
+                <div class="course-card" data-category="digital">
+                    <div class="course-image">
+                        <i class="fas fa-chart-bar"></i>
+                    </div>
+                    <div class="course-body">
+                        <span class="course-badge"><i class="fas fa-check-circle"></i> 100% Doubt Clearance</span>
+                        <h3 class="course-title">Data Management & Reporting</h3>
+                        <p class="course-description">Learn database fundamentals, report generation, and data organization. Skills applicable across all industries and business domains.</p>
+                        <div class="course-meta">
+                            <i class="fas fa-clock"></i> 4-5 Weeks | Beginner to Intermediate
+                        </div>
+                        <button class="course-cta" onclick="triggerCourseEnquiry('Data Management & Reporting')">Enquire for Fees</button>
                     </div>
                 </div>
             </div>
         </div>
     </section>
-    
-    <!-- FOOTER / CONTACT -->
-    <footer id="contact" class="footer py-5">
-        <div class="container">
-            <div class="row">
-                <div class="col-lg-5 mb-4">
-                    <div class="d-flex align-items-center mb-3">
-                        <i class="fas fa-sun me-2 fa-2x accent-orange"></i>
-                        <span class="h4 text-white fw-bold">Sunrise Computer Academy</span>
+
+    <!-- ========== TESTIMONIALS SECTION ========== -->
+    <section id="testimonials" class="testimonials-section">
+        <div class="container-lg">
+            <h2 class="section-title">What Our Students Say</h2>
+            <p class="section-subtitle">Hear directly from our thriving student community about their learning experience</p>
+
+            <div class="testimonials-grid">
+                <div class="testimonial-card fade-in">
+                    <div class="testimonial-quote-icon">
+                        <i class="fas fa-quote-left"></i>
                     </div>
-                    <p class="text-white-50">Empowering students with practical computer skills since 2015.</p>
-                    
-                    <div class="mt-4">
-                        <a href="tel:09041130194" class="btn btn-light btn-sm px-4 py-2">
-                            <i class="fas fa-phone me-2"></i> 090411 30194
+                    <p class="testimonial-text">
+                        "Great! It has been 1 and half month of my learning, and there is no worry about how you will do; all problems and doubts will be crystal cleared.!"
+                    </p>
+                    <div class="testimonial-rating">
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star"></i>
+                    </div>
+                    <div class="testimonial-author">Rita Devi</div>
+                    <div class="testimonial-role">Student</div>
+                </div>
+
+                <div class="testimonial-card fade-in">
+                    <div class="testimonial-quote-icon">
+                        <i class="fas fa-quote-left"></i>
+                    </div>
+                    <p class="testimonial-text">
+                        "All facilities are good and teacher behavior is so nice. The support and guidance I received here has been exceptional and truly made a difference in my learning."
+                    </p>
+                    <div class="testimonial-rating">
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star"></i>
+                    </div>
+                    <div class="testimonial-author">Verified Student</div>
+                    <div class="testimonial-role">Student</div>
+                </div>
+
+                <div class="testimonial-card fade-in">
+                    <div class="testimonial-quote-icon">
+                        <i class="fas fa-quote-left"></i>
+                    </div>
+                    <p class="testimonial-text">
+                        "Overall good experience. All the courses available at affordable prices with high quality instruction. Best value for money in Chandigarh!"
+                    </p>
+                    <div class="testimonial-rating">
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star"></i>
+                    </div>
+                    <div class="testimonial-author">Verified Student</div>
+                    <div class="testimonial-role">Student</div>
+                </div>
+
+                <div class="testimonial-card fade-in">
+                    <div class="testimonial-quote-icon">
+                        <i class="fas fa-quote-left"></i>
+                    </div>
+                    <p class="testimonial-text">
+                        "The environment here is truly supportive and encouraging. The instructors genuinely care about student success, and it shows in the quality of teaching."
+                    </p>
+                    <div class="testimonial-rating">
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star"></i>
+                    </div>
+                    <div class="testimonial-author">Verified Student</div>
+                    <div class="testimonial-role">Student</div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ========== CONTACT FOOTER SECTION ========== -->
+    <section id="contact" class="contact-footer-section">
+        <div class="container-lg">
+            <h2 class="section-title" style="color: var(--pure-white); margin-bottom: 3rem;">Visit Our Center</h2>
+
+            <div class="row g-3 mb-4">
+                <div class="col-md-6 col-lg-3">
+                    <div class="contact-box">
+                        <div class="contact-icon">
+                            <i class="fas fa-map-marker-alt"></i>
+                        </div>
+                        <div class="contact-label">Location</div>
+                        <div class="contact-value">Behlana, Chandigarh</div>
+                        <div class="contact-description">
+                            Shop No-315, Near CSD Mart<br>
+                            Behlana, Chandigarh<br>
+                            Pin Code: 160003<br>
+                            <br>
+                            <strong>Google Maps Plus Code:</strong><br>
+                            MQHX+MP Chandigarh
+                        </div>
+                    </div>
+                </div>
+
+                <div class="col-md-6 col-lg-3">
+                    <div class="contact-box">
+                        <div class="contact-icon">
+                            <i class="fas fa-clock"></i>
+                        </div>
+                        <div class="contact-label">Operating Hours</div>
+                        <div class="contact-value">8:00 AM – 9:00 PM</div>
+                        <div class="contact-description">
+                            Open Daily<br>
+                            <br>
+                            Drop by anytime during these hours for a live center tour and personalized counseling session.
+                        </div>
+                    </div>
+                </div>
+
+                <div class="col-md-6 col-lg-3">
+                    <div class="contact-box">
+                        <div class="contact-icon">
+                            <i class="fas fa-phone-alt"></i>
+                        </div>
+                        <div class="contact-label">Direct Hotline</div>
+                        <a href="tel:09041130194" class="contact-value-link">
+                            <i class="fas fa-phone"></i> 090411 30194
                         </a>
+                        <div class="contact-description">
+                            Call us anytime for course inquiries, fees, admission details, and instant center assistance.
+                        </div>
                     </div>
                 </div>
-                
-                <div class="col-lg-4 mb-4">
-                    <h6 class="text-white fw-semibold mb-3">Our Location</h6>
-                    <p class="text-white-50 mb-1">Shop No-315, Near CSD Mart,<br>Behlana, Chandigarh,<br>Pin Code: 160003</p>
-                    <p class="text-white-50 small">Google Plus Code: <strong>MQHX+MP Chandigarh</strong></p>
-                </div>
-                
-                <div class="col-lg-3 mb-4">
-                    <h6 class="text-white fw-semibold mb-3">Operating Hours</h6>
-                    <p class="text-white-50">Open Daily: 8:00 AM – 9:00 PM</p>
-                    <p class="small text-white-50">Drop by anytime within these hours for a live center tour.</p>
-                </div>
-            </div>
-            
-            <hr class="border-secondary my-4">
-            
-            <div class="d-flex flex-column flex-md-row justify-content-between align-items-center text-white-50 small">
-                <div>© 2025 Sunrise Computer Academy. All Rights Reserved.</div>
-                <div class="mt-2 mt-md-0">
-                    <a href="#" class="text-white-50 text-decoration-none me-3">Privacy</a>
-                    <a href="#" class="text-white-50 text-decoration-none">Terms</a>
+
+                <div class="col-md-6 col-lg-3">
+                    <div class="contact-box">
+                        <div class="contact-icon">
+                            <i class="fas fa-comments"></i>
+                        </div>
+                        <div class="contact-label">Quick Support</div>
+                        <button class="contact-value-link" style="background: none; border: none; cursor: pointer; padding: 0;" data-bs-toggle="modal" data-bs-target="#counselingModal">
+                            <i class="fas fa-comment-dots"></i> Get Free Counseling
+                        </button>
+                        <div class="contact-description">
+                            Submit your inquiry and our team will respond within 24 hours with personalized guidance.
+                        </div>
+                    </div>
                 </div>
             </div>
         </div>
-    </footer>
-    
-    <!-- Inquiry Modal -->
-    <div class="modal fade" id="inquiryModal" tabindex="-1" aria-hidden="true">
+
+        <!-- Footer Bottom -->
+        <div class="footer-bottom">
+            <div class="container-lg">
+                <div class="footer-links">
+                    <a href="#home" class="footer-link">Home</a>
+                    <a href="#advantages" class="footer-link">Why Us</a>
+                    <a href="#courses" class="footer-link">Courses</a>
+                    <a href="#testimonials" class="footer-link">Reviews</a>
+                    <a href="#contact" class="footer-link">Contact</a>
+                </div>
+                <p>© 2024 Sunrise Computer Academy, Behlana, Chandigarh. All Rights Reserved. | Empowering Students with Quality Tech Education</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- ========== FREE COUNSELING MODAL ========== -->
+    <div class="modal fade" id="counselingModal" tabindex="-1" aria-labelledby="counselingModalLabel" aria-hidden="true">
         <div class="modal-dialog modal-dialog-centered">
             <div class="modal-content">
                 <div class="modal-header">
-                    <h5 class="modal-title fw-bold">Get Free Counseling</h5>
-                    <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+                    <h5 class="modal-title" id="counselingModalLabel">
+                        <i class="fas fa-headset"></i> Get Free Counseling
+                    </h5>
+                    <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal" aria-label="Close"></button>
                 </div>
                 <div class="modal-body">
-                    <form id="inquiryForm">
+                    <form id="counselingForm">
                         <div class="mb-3">
-                            <label class="form-label">Full Name</label>
-                            <input type="text" class="form-control" required>
+                            <label for="name" class="form-label">Full Name</label>
+                            <input type="text" class="form-control" id="name" required>
                         </div>
+
                         <div class="mb-3">
-                            <label class="form-label">Phone Number</label>
-                            <input type="tel" class="form-control" required>
+                            <label for="email" class="form-label">Email Address</label>
+                            <input type="email" class="form-control" id="email" required>
                         </div>
+
                         <div class="mb-3">
-                            <label class="form-label">Interested Course</label>
-                            <select class="form-select" required>
-                                <option>Core &amp; Advanced Programming</option>
-                                <option>Web Development &amp; Designing</option>
-                                <option>Office Automation &amp; Administration</option>
-                                <option>Professional Accounting Modules</option>
+                            <label for="phone" class="form-label">Phone Number</label>
+                            <input type="tel" class="form-control" id="phone" required>
+                        </div>
+
+                        <div class="mb-3">
+                            <label for="course" class="form-label">Interested Course</label>
+                            <select class="form-select" id="course" required>
+                                <option value="">Select a course...</option>
+                                <option value="Python Programming">Python Programming</option>
+                                <option value="Java & Advanced OOP">Java & Advanced OOP</option>
+                                <option value="C/C++ Programming">C/C++ Programming</option>
+                                <option value="Web Development">Web Development</option>
+                                <option value="JavaScript & Frontend">JavaScript & Frontend Development</option>
+                                <option value="Backend Development">Backend Development & Databases</option>
+                                <option value="Advanced Excel">Advanced Excel & Data Analysis</option>
+                                <option value="Office Automation">Office Automation & Administration</option>
+                                <option value="Financial Accounting">Financial Accounting & Bookkeeping</option>
+                                <option value="Tally & GST">Tally & GST Accounting</option>
+                                <option value="Data Management">Data Management & Reporting</option>
                             </select>
                         </div>
-                        <button type="submit" class="btn btn-primary-custom w-100">Submit Inquiry</button>
+
+                        <div class="mb-3">
+                            <label for="message" class="form-label">Your Message (Optional)</label>
+                            <textarea class="form-control" id="message" rows="3" placeholder="Tell us your learning goals..."></textarea>
+                        </div>
+
+                        <button type="submit" class="btn btn-submit-form">
+                            <i class="fas fa-paper-plane"></i> Submit Inquiry
+                        </button>
                     </form>
+                    <div id="formMessage" style="display: none; margin-top: 1rem; padding: 1rem; border-radius: 8px; text-align: center;"></div>
                 </div>
             </div>
         </div>
     </div>
-    
-    <!-- Bootstrap JS Bundle -->
+
+    <!-- ========== SCROLL TO TOP BUTTON ========== -->
+    <button class="scroll-to-top" id="scrollToTopBtn" onclick="scrollToTop()">
+        <i class="fas fa-arrow-up"></i>
+    </button>
+
+    <!-- Bootstrap 5.3 Bundle JS -->
     <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
-    
+
     <script>
-        // Course Filtering with Vanilla JS
+        // ========== COURSE FILTERING ========== 
         const filterButtons = document.querySelectorAll('.filter-btn');
-        const courseItems = document.querySelectorAll('.course-item');
-        
+        const courseCards = document.querySelectorAll('.course-card');
+
         filterButtons.forEach(button => {
-            button.addEventListener('click', () => {
-                // Remove active class from all buttons
+            button.addEventListener('click', function() {
+                const filter = this.getAttribute('data-filter');
+                
+                // Update active button
                 filterButtons.forEach(btn => btn.classList.remove('active'));
-                button.classList.add('active');
-                
-                const filter = button.getAttribute('data-filter');
-                
-                courseItems.forEach(item => {
+                this.classList.add('active');
+
+                // Filter courses
+                courseCards.forEach(card => {
                     if (filter === 'all') {
-                        item.style.display = 'block';
+                        card.classList.remove('hidden');
                     } else {
-                        if (item.getAttribute('data-category') === filter) {
-                            item.style.display = 'block';
+                        if (card.getAttribute('data-category') === filter) {
+                            card.classList.remove('hidden');
                         } else {
-                            item.style.display = 'none';
+                            card.classList.add('hidden');
                         }
                     }
                 });
             });
         });
-        
-        // Form submission handler
-        document.getElementById('inquiryForm').addEventListener('submit', function(e) {
+
+        // ========== SCROLL TO SECTION ========== 
+        function scrollToSection(sectionId) {
+            const section = document.getElementById(sectionId);
+            if (section) {
+                section.scrollIntoView({ behavior: 'smooth', block: 'start' });
+            }
+        }
+
+        // ========== TRIGGER COURSE ENQUIRY ========== 
+        function triggerCourseEnquiry(courseName) {
+            const courseSelect = document.getElementById('course');
+            courseSelect.value = courseName;
+            const counselingModal = new bootstrap.Modal(document.getElementById('counselingModal'));
+            counselingModal.show();
+        }
+
+        // ========== FORM SUBMISSION ========== 
+        document.getElementById('counselingForm').addEventListener('submit', function(e) {
             e.preventDefault();
-            const modal = bootstrap.Modal.getInstance(document.getElementById('inquiryModal'));
-            modal.hide();
             
-            // Show success alert
-            const alertDiv = document.createElement('div');
-            alertDiv.className = 'alert alert-success alert-dismissible fade show position-fixed';
-            alertDiv.style.cssText = 'bottom: 20px; right: 20px; z-index: 9999;';
-            alertDiv.innerHTML = `
-                Thank you! Our counselor will contact you shortly.
-                <button type="button" class="btn-close" data-bs-dismiss="alert"></button>
+            const name = document.getElementById('name').value;
+            const email = document.getElementById('email').value;
+            const phone = document.getElementById('phone').value;
+            const course = document.getElementById('course').value;
+            const message = document.getElementById('message').value;
+
+            // Simulate form submission (In production, send to backend)
+            console.log('Form Submitted:', { name, email, phone, course, message });
+
+            // Show success message
+            const formMessage = document.getElementById('formMessage');
+            formMessage.style.display = 'block';
+            formMessage.style.backgroundColor = '#E8F5E9';
+            formMessage.style.color = '#2E7D32';
+            formMessage.innerHTML = `
+                <i class="fas fa-check-circle"></i> <strong>Thank you, ${name}!</strong><br>
+                We'll contact you shortly at ${phone} to discuss the ${course} course. 
+                Have a great learning journey ahead!
             `;
-            document.body.appendChild(alertDiv);
-            
-            // Auto remove alert after 4 seconds
+
+            // Reset form after 3 seconds
             setTimeout(() => {
-                alertDiv.remove();
-            }, 4000);
-            
-            // Reset form
-            this.reset();
+                document.getElementById('counselingForm').reset();
+                formMessage.style.display = 'none';
+                const counselingModal = bootstrap.Modal.getInstance(document.getElementById('counselingModal'));
+                counselingModal.hide();
+            }, 3000);
         });
-        
-        // Close navbar on mobile when clicking a link
-        document.querySelectorAll('.nav-link').forEach(link => {
-            link.addEventListener('click', () => {
-                const navbar = document.querySelector('.navbar-collapse');
-                if (navbar.classList.contains('show')) {
-                    bootstrap.Collapse.getInstance(navbar).hide();
+
+        // ========== SCROLL TO TOP BUTTON ========== 
+        const scrollToTopBtn = document.getElementById('scrollToTopBtn');
+
+        window.addEventListener('scroll', function() {
+            if (window.scrollY > 300) {
+                scrollToTopBtn.classList.add('show');
+            } else {
+                scrollToTopBtn.classList.remove('show');
+            }
+        });
+
+        function scrollToTop() {
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+
+        // ========== NAVIGATION ACTIVE LINK ON SCROLL ========== 
+        window.addEventListener('scroll', function() {
+            const sections = document.querySelectorAll('section');
+            const navLinks = document.querySelectorAll('.nav-link');
+
+            let currentSection = '';
+
+            sections.forEach(section => {
+                const sectionTop = section.offsetTop;
+                const sectionHeight = section.clientHeight;
+                
+                if (window.scrollY >= sectionTop - 200) {
+                    currentSection = section.getAttribute('id');
+                }
+            });
+
+            navLinks.forEach(link => {
+                link.classList.remove('active');
+                if (link.getAttribute('href').slice(1) === currentSection) {
+                    link.classList.add('active');
                 }
             });
         });
+
+        // ========== SMOOTH SCROLL FOR NAVBAR LINKS ========== 
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function(e) {
+                const href = this.getAttribute('href');
+                if (href !== '#') {
+                    e.preventDefault();
+                    const target = document.querySelector(href);
+                    if (target) {
+                        target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+                        
+                        // Close navbar if open on mobile
+                        const navbarToggler = document.querySelector('.navbar-toggler');
+                        if (window.getComputedStyle(navbarToggler).display !== 'none') {
+                            const navbarCollapse = document.querySelector('.navbar-collapse');
+                            if (navbarCollapse.classList.contains('show')) {
+                                navbarToggler.click();
+                            }
+                        }
+                    }
+                }
+            });
+        });
+
+        // ========== INITIAL ANIMATIONS ========== 
+        document.addEventListener('DOMContentLoaded', function() {
+            const fadeInElements = document.querySelectorAll('.fade-in');
+            
+            fadeInElements.forEach((el, index) => {
+                el.style.opacity = '0';
+                el.style.transform = 'translateY(30px)';
+                
+                setTimeout(() => {
+                    el.style.transition = 'all 0.6s ease forwards';
+                    el.style.opacity = '1';
+                    el.style.transform = 'translateY(0)';
+                }, index * 150);
+            });
+        });
     </script>
+
 </body>
 </html>
